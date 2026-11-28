@@ -27,8 +27,8 @@
 
 | 文件 | 说明 | 大小 |
 |---|---|---|
-| `课堂摆渡.exe` | 电脑端，双击即用 | 25 MB |
-| `课堂摆渡.apk` | 手机端，扫码绑定一次 | 5.7 MB |
+| [`classroom-hub-1.0.0.exe`](https://github.com/0108-chh/classroom-hub/releases/latest/download/classroom-hub-1.0.0.exe) | 电脑端，双击即用 | 25 MB |
+| [`classroom-hub-1.0.0.apk`](https://github.com/0108-chh/classroom-hub/releases/latest/download/classroom-hub-1.0.0.apk) | 手机端，扫码绑定一次 | 5.7 MB |
 
 公网中转组件 `cloudflared.exe`（53 MB）不放在仓库里。第一次开启公网中转时会自动下载到
 `%APPDATA%\ClassroomHub\bin\`；想离线用就从 Release 附件里拿，手动放到 exe 旁边的 `tools/` 目录。
