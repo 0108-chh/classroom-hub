@@ -21,6 +21,21 @@
                      └─ 摆渡箱（收到的文件）
 ```
 
+## 下载
+
+从 [Releases](https://github.com/0108-chh/classroom-hub/releases/latest) 拿现成的，不用自己编译：
+
+| 文件 | 说明 | 大小 |
+|---|---|---|
+| `课堂摆渡.exe` | 电脑端，双击即用 | 25 MB |
+| `课堂摆渡.apk` | 手机端，扫码绑定一次 | 5.7 MB |
+
+公网中转组件 `cloudflared.exe`（53 MB）不放在仓库里。第一次开启公网中转时会自动下载到
+`%APPDATA%\ClassroomHub\bin\`；想离线用就从 Release 附件里拿，手动放到 exe 旁边的 `tools/` 目录。
+
+> 只在安卓平板上当便签屏用、不需要电脑端的那套，还是看老仓库
+> [classroom-note-screen](https://github.com/0108-chh/classroom-note-screen)。
+
 ## 组成
 
 | 目录 | 是什么 | 运行环境 |
