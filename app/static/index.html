@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课堂摆渡</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" opacity=".12"/>
+        <path d="M9 20.5c0-1 .8-1.8 1.8-1.8h10.4c1 0 1.8.8 1.8 1.8v2.2c0 1-.8 1.8-1.8 1.8H10.8c-1 0-1.8-.8-1.8-1.8z" fill="currentColor"/>
+        <path d="M16 7.2l4.6 4.6h-3.1v5.4h-3V11.8h-3.1z" fill="currentColor"/>
+      </svg>
+      <div class="brand-text">
+        <h1>课堂摆渡</h1>
+        <p id="appSub">发便签、收文件，扫一次码就够</p>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip" id="chipBus" title="公共消息节点在线数">
+        <i class="dot wait"></i><span id="busText">信道连接中</span>
+      </span>
+      <span class="chip" id="chipPhone" title="手机端在线状态">
+        <i class="dot off"></i><span id="phoneText">手机未连接</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="layout">
+
+   <div class="col">
+
+    <section class="panel bind">
+      <div class="panel-head">
+        <h2>扫码绑定</h2>
+        <span class="hint" id="chanHint">同一 Wi-Fi</span>
+      </div>
+
+      <div class="qr-box">
+        <img id="qrImg" alt="绑定二维码" src="/qr.png?size=420">
+        <div class="qr-scan"><span></span></div>
+      </div>
+
+      <div class="pair-line">
+        <span class="pair-code" id="pairText">CB1|------|----------</span>
+        <button class="mini" id="btnCopyPair" title="复制配对码">复制</button>
+      </div>
+
+      <div class="addr">
+        <div class="addr-row">
+          <span class="addr-label">地址</span>
+          <a id="addrText" class="addr-text" href="#" title="点一下复制">…</a>
+          <button class="mini" id="btnCopyAddr">复制</button>
+        </div>
+        <div class="addr-row">
+          <span class="addr-label">节点</span>
+          <span class="addr-text mono" id="deviceText">—</span>
+          <span class="stamp" id="qrStamp">更新于 --:--:--</span>
+        </div>
+      </div>
+
+      <div class="bind-note">
+        <p><b>绑定一次，便签和文件都通了。</b>地址变了手机也能自己找回来。</p>
+      </div>
+    </section>
+
+    <section class="panel notes">
+      <div class="panel-head">
+        <h2>最近便签</h2>
+        <div class="box-tools">
+          <button class="ghost" id="btnShowNote" title="把便签纸重新弹到屏幕上">弹出便签</button>
+          <button class="ghost" id="btnTestNote">测试</button>
+        </div>
+      </div>
+      <ul class="note-list" id="noteList"></ul>
+      <div class="empty note-empty" id="noteEmpty">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="14" y="12" width="36" height="40" rx="4" fill="none"
+                stroke="currentColor" stroke-width="2.6"/>
+          <path d="M22 24h20M22 32h20M22 40h12" stroke="currentColor"
+                stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <p>手机发来的便签会记在这里</p>
+        <p class="sub">同时会以置顶便签纸弹在屏幕上</p>
+      </div>
+    </section>
+
+   </div>
+
+    <section class="panel box">
+      <div class="panel-head">
+        <h2>摆渡箱</h2>
+        <div class="box-tools">
+          <button class="ghost" id="btnPick">放入文件</button>
+          <button class="ghost" id="btnFolder">打开文件夹</button>
+        </div>
+      </div>
+
+      <div class="list-head">
+        <span class="c-name">名称</span>
+        <span class="c-size">大小</span>
+        <span class="c-src">来源</span>
+        <span class="c-time">时间</span>
+        <span class="c-act"></span>
+      </div>
+
+      <ul class="file-list" id="fileList"></ul>
+
+      <div class="empty" id="emptyState">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M18 24h12l4 5h14v17a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V28a4 4 0 0 1 4-4z"
+                fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M32 14v16m0-16 6 6m-6-6-6 6" fill="none" stroke="currentColor"
+                stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p>把文件拖到这里，手机就能下载</p>
+        <p class="sub">手机传过来的文件也会落在这个箱子里</p>
+      </div>
+
+      <div class="drop-veil" id="dropVeil"><div><b>松手放入摆渡箱</b></div></div>
+
+      <div class="progress-wrap" id="progressWrap" hidden>
+        <div class="p-row">
+          <span class="p-name" id="pName">正在传输…</span>
+          <span class="p-pct" id="pPct">0%</span>
+        </div>
+        <div class="p-track"><i id="pBar"></i></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="seg" id="chanSeg">
+      <button data-chan="lan" class="on">局域网</button>
+      <button data-chan="tunnel">公网中转</button>
+    </div>
+    <div class="foot-info">
+      <span id="tunnelText">直连模式</span>
+      <span class="sep">·</span>
+      <span id="boxText">…</span>
+    </div>
+    <div class="foot-right">
+      <button class="ghost" id="btnChangeBox">换位置</button>
+      <span class="ver" id="verText">v1.0.0</span>
+    </div>
+  </footer>
+</div>
+
+<input type="file" id="fileInput" multiple hidden>
+<div class="toast" id="toast"></div>
+
+<script>window.__FERRY_BOOT__ = __FERRY_BOOT_JSON__;</script>
+<script src="/static/app.js"></script>
+</body>
+</html>

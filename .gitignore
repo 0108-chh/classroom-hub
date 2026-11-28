@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.spec
+
+# 打包产物
+build/
+dist/
+
+# 第三方组件（体积大，首次运行自动下载）
+tools/cloudflared.exe
+
+# 本机运行状态
+state.json
+error.log
+crash.log
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# WorkBuddy 项目数据
+.workbuddy/
+
+# Android 构建产物与本机 SDK 路径
+android-remote/.gradle/
+android-remote/build/
+android-remote/app/build/
+android-remote/local.properties

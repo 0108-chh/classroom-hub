@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>课堂摆渡</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/static/m.css">
+</head>
+<body>
+
+<header class="hd">
+  <div class="hd-main">
+    <span class="dot" id="devDot"></span>
+    <div class="hd-txt">
+      <b id="devName">正在连接电脑…</b>
+      <small id="devSub">正在建立绑定信道</small>
+    </div>
+  </div>
+  <button class="ghost-mini" id="btnRebind" title="重新绑定">重绑</button>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab on" data-tab="note">发便签</button>
+  <button class="tab" data-tab="file">传文件</button>
+</nav>
+
+<main class="main">
+
+  <section class="pane" id="paneNote">
+    <div class="note-card">
+      <textarea id="noteInput" rows="4" placeholder="打一行字，立刻弹在电脑屏幕上…" maxlength="2000"></textarea>
+      <div class="colors" id="noteColors"></div>
+      <div class="quick" id="noteQuick"></div>
+      <button class="primary wide" id="btnSendNote">发送到电脑</button>
+      <p class="fine" id="noteHint">发链接也行，电脑上会变成可以点的按钮。</p>
+    </div>
+  </section>
+
+  <section class="pane" id="paneFile" hidden>
+    <section class="send-card">
+      <button class="send-big" id="btnPick">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 16V4m0 0 4.5 4.5M12 4 7.5 8.5"/>
+          <path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/>
+        </svg>
+        <span>选择文件发送</span>
+        <small>任何格式 · 可多选 · 大文件自动分片</small>
+      </button>
+      <input type="file" id="fileInput" multiple hidden>
+    </section>
+
+    <section class="queue" id="queue" hidden>
+      <div class="sec-head">
+        <h2>正在传</h2>
+        <span class="sec-note" id="queueNote"></span>
+      </div>
+      <ul id="queueList"></ul>
+    </section>
+
+    <section class="files">
+      <div class="sec-head">
+        <h2>电脑上的文件</h2>
+        <button class="ghost-mini" id="btnRefresh">刷新</button>
+      </div>
+      <ul class="file-list" id="fileList">
+        <li class="placeholder">正在读取…</li>
+      </ul>
+      <p class="tip" id="listTip" hidden>电脑的摆渡箱还是空的。把文件拖进电脑上的窗口，这里就会出现。</p>
+    </section>
+  </section>
+
+  <section class="bind-card" id="bindCard" hidden>
+    <h2>还没绑定</h2>
+    <p>扫电脑上的二维码，或把配对码贴到下面：</p>
+    <input id="pairInput" placeholder="CB1|XXXXXX|XXXXXXXXXX|…" autocomplete="off" spellcheck="false">
+    <button class="primary" id="btnSavePair">保存绑定</button>
+    <p class="fine" id="bindErr"></p>
+  </section>
+
+</main>
+
+<footer class="ft">
+  <span id="chanText">连接方式：—</span>
+  <span class="sep">·</span>
+  <span id="verText">v1.0.0</span>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="/static/mqtt.min.js"></script>
+<script src="/static/m.js"></script>
+</body>
+</html>

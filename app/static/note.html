@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>便签</title>
+<link rel="stylesheet" href="note.css?v=201">
+</head>
+<body class="amber">
+  <div class="note" id="note">
+    <div class="tape"></div>
+    <div class="bar" id="bar">
+      <span class="pin">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7" r="2.6" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 20.5c1.6-3.4 3.1-5.4 5.5-8.4 2.4 3 3.9 5 5.5 8.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="meta" id="meta">来自老师的手机</span>
+      <button class="x" id="btnClose" title="关闭便签">
+        <svg viewBox="0 0 24 24" fill="none"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="body" id="body">
+      <p class="text" id="text"></p>
+      <div class="links" id="links" hidden></div>
+    </div>
+
+    <div class="bar bottom">
+      <span class="time" id="time"></span>
+      <div class="nav" id="nav">
+        <button id="btnPrev" title="上一条">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m14 6-6 6 6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span id="counter">1 / 1</span>
+        <button id="btnNext" title="下一条">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m10 6 6 6-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+<style>
+.links { margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.links .lnk-row {
+  display: flex; align-items: baseline; gap: 6px;
+  font-size: 12.5px; line-height: 1.5; color: var(--ink);
+  background: rgba(255,255,255,.5); border: 0.5px solid var(--paper-edge);
+  border-radius: 7px; padding: 6px 9px; cursor: pointer;
+  word-break: break-all; text-align: left;
+}
+.links .lnk-row:hover { background: rgba(255,255,255,.85); }
+.links .lnk-n { color: var(--ink-soft); font-variant-numeric: tabular-nums; flex: 0 0 auto; }
+.links .lnk-u { color: #1b5fbf; text-decoration: underline; text-decoration-thickness: 1px; }
+a.inline-lnk { color: #1b5fbf; text-decoration: underline; text-decoration-thickness: 1px; cursor: pointer; word-break: break-all; }
+</style>
+<script src="note.js?v=201"></script>
+</body>
+</html>
